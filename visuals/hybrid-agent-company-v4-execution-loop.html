@@ -1,0 +1,76 @@
+<div style="color:#111827;background:#ffffff;padding:8px">
+  <h2 style="color:#111827;margin-bottom:6px">Agent 公司第一版：实施闭环</h2>
+  <p style="color:#374151;font-size:15px;margin-top:0">
+    本版补齐 CEO 默认入口、任务 DAG、失败处理、跨会话启动和招聘执行闭环。
+  </p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">入口与启动</div>
+      <div style="padding:16px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>1. 默认入口</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">~/.codex/AGENTS.md 写入“默认以 CEO 调度模式响应”。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>2. 跨会话启动</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">CEO 按需读取 operating-rules、ceo/knowledge、projects-index 和项目 AGENTS.md。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>3. 项目归属判断</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">通过 projects-index 判断已有项目、新项目或一次性交付。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">任务执行</div>
+      <div style="padding:16px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>4. 任务 DAG</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">CEO 判断并行、串行或回环依赖；回环最多 2 轮。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>5. 子 Agent 调用</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">岗位 TOML 硬编码自己的 role.md 与 knowledge.md 路径。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>6. 质量门禁</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">CEO 检查任务匹配、格式、完整性、冲突和复核需求。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">异常与限制</div>
+      <div style="padding:16px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #fecaca;border-radius:8px;background:#fef2f2">
+          <strong>7. 失败处理</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">同岗位最多重试 1 次；仍失败则降级、换岗位或请用户介入。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #fecaca;border-radius:8px;background:#fef2f2">
+          <strong>8. 通信限制</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">子 Agent 不能实时互聊，协作由 CEO 中转和二次分派完成。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">沉淀与进化</div>
+      <div style="padding:16px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>9. 知识沉淀</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">岗位提交建议条目，CEO 筛选后写入 knowledge.md。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>10. 招聘闭环</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">用户确认后，CEO 创建 TOML、role.md、knowledge.md 并更新岗位清单。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>11. 知识审计</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">每 10 次任务或每月审计一次；超过 500 行触发压缩。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

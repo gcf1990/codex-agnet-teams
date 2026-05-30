@@ -1,0 +1,34 @@
+<div style="color:#111827;background:#ffffff;padding:8px">
+  <h2 style="color:#111827;margin-bottom:6px">第一版运行强约束</h2>
+  <p style="color:#374151;font-size:15px;margin-top:0">
+    核心目标：控制上下文成本，避免为了多 Agent 而多 Agent。
+  </p>
+
+  <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+    <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">
+      5 条必须执行的约束
+    </div>
+    <div style="padding:16px;background:#f9fafb;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <div style="padding:14px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+        <strong>1. 知识长度</strong>
+        <p style="font-size:13px;color:#374151;margin:6px 0 0">子 Agent 的 knowledge.md 严格控制在 500 行以内，超过先压缩。</p>
+      </div>
+      <div style="padding:14px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+        <strong>2. 简单任务</strong>
+        <p style="font-size:13px;color:#374151;margin:6px 0 0">不需要多角色协同的任务，CEO 直接处理，不 spawn 子 Agent。</p>
+      </div>
+      <div style="padding:14px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+        <strong>3. 输出格式</strong>
+        <p style="font-size:13px;color:#374151;margin:6px 0 0">子 Agent 必须先给结论，再给细节，减少冗余铺垫。</p>
+      </div>
+      <div style="padding:14px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+        <strong>4. 串并行</strong>
+        <p style="font-size:13px;color:#374151;margin:6px 0 0">无依赖任务才并行 spawn；串行依赖任务逐个 spawn。</p>
+      </div>
+      <div style="padding:14px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb;grid-column:1 / -1">
+        <strong>5. 调用复盘</strong>
+        <p style="font-size:13px;color:#374151;margin:6px 0 0">每次任务结束后，CEO 评估：每个被 spawn 的 Agent 是否不可替代？冗余调用写入经验。</p>
+      </div>
+    </div>
+  </div>
+</div>

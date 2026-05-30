@@ -1,0 +1,67 @@
+<div style="color:#111827;background:#ffffff;padding:8px">
+  <h2 style="color:#111827;margin-bottom:6px">Agent 定义不需要每层都重复</h2>
+  <p style="color:#374151;font-size:15px;margin-top:0">
+    推荐做法：公司级规则统一定义；岗位级职责必须定义；Skill / Hook / Plugin 按需挂载。
+  </p>
+
+  <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+    <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">
+      分层配置矩阵
+    </div>
+    <div style="padding:16px;background:#f9fafb">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;color:#111827;font-size:14px">
+        <thead>
+          <tr>
+            <th style="border:1px solid #d1d5db;padding:10px;background:#e5e7eb;text-align:left">层级</th>
+            <th style="border:1px solid #d1d5db;padding:10px;background:#e5e7eb;text-align:left">是否每个 Agent 都要定义</th>
+            <th style="border:1px solid #d1d5db;padding:10px;background:#e5e7eb;text-align:left">建议放在哪里</th>
+            <th style="border:1px solid #d1d5db;padding:10px;background:#e5e7eb;text-align:left">作用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border:1px solid #d1d5db;padding:10px;font-weight:700">AGENTS.md / 公司制度</td>
+            <td style="border:1px solid #d1d5db;padding:10px;color:#065f46;font-weight:700">不用重复，统一定义</td>
+            <td style="border:1px solid #d1d5db;padding:10px">公司知识库 + 项目 AGENTS.md</td>
+            <td style="border:1px solid #d1d5db;padding:10px">沟通风格、审批边界、文件操作规则、项目目录规则</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #d1d5db;padding:10px;font-weight:700">Agent 岗位档案</td>
+            <td style="border:1px solid #d1d5db;padding:10px;color:#991b1b;font-weight:700">每个 Agent 必须定义</td>
+            <td style="border:1px solid #d1d5db;padding:10px">~/.codex/agents/*.toml + roles/*.md</td>
+            <td style="border:1px solid #d1d5db;padding:10px">职责、输入输出、不能做什么、交付标准、汇报格式</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #d1d5db;padding:10px;font-weight:700">Skills / 能力包</td>
+            <td style="border:1px solid #d1d5db;padding:10px;color:#92400e;font-weight:700">按岗位挂载</td>
+            <td style="border:1px solid #d1d5db;padding:10px">~/.codex/skills 或公司 skills 目录</td>
+            <td style="border:1px solid #d1d5db;padding:10px">PRD、数据分析、前端设计、调研、质检等可复用流程</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #d1d5db;padding:10px;font-weight:700">Hooks / 护栏</td>
+            <td style="border:1px solid #d1d5db;padding:10px;color:#065f46;font-weight:700">优先全局定义</td>
+            <td style="border:1px solid #d1d5db;padding:10px">Codex 配置 / 公司级规则</td>
+            <td style="border:1px solid #d1d5db;padding:10px">危险命令拦截、操作记录、部署通知、质量检查</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #d1d5db;padding:10px;font-weight:700">Subagents / 委派层</td>
+            <td style="border:1px solid #d1d5db;padding:10px;color:#991b1b;font-weight:700">岗位 Agent 需要定义</td>
+            <td style="border:1px solid #d1d5db;padding:10px">~/.codex/agents/*.toml</td>
+            <td style="border:1px solid #d1d5db;padding:10px">CEO 可调用的岗位清单和路由依据</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #d1d5db;padding:10px;font-weight:700">Plugins / 分发层</td>
+            <td style="border:1px solid #d1d5db;padding:10px;color:#374151;font-weight:700">第一版不必做</td>
+            <td style="border:1px solid #d1d5db;padding:10px">后续插件化时再设计</td>
+            <td style="border:1px solid #d1d5db;padding:10px">把岗位、规则、技能打包分发给团队使用</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:16px;padding:14px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff;color:#111827">
+        <strong>第一版原则：</strong>
+        <span>每个 Agent 只强制定义“岗位档案 + 调用边界 + 交付标准”。其他层统一放在公司级规则里，避免重复和冲突。</span>
+      </div>
+    </div>
+  </div>
+</div>

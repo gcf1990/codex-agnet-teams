@@ -1,0 +1,64 @@
+<div style="color:#111827;background:#ffffff;padding:8px">
+  <h2 style="color:#111827;margin-bottom:6px">实施前防错约束</h2>
+  <p style="color:#374151;font-size:15px;margin-top:0">
+    本版补齐 AGENTS.md 路由保护、spawn 最小上下文、绝对路径、双记忆系统和工具型 Agent 协作。
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">入口保护</div>
+      <div style="padding:14px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>AGENTS.md 路由保护</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">普通入口默认 CEO；明确岗位子 Agent 优先遵守岗位 developer_instructions。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>CEO 不假设默认 agent 可切换</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">通过全局 AGENTS.md 约束默认行为，ceo.toml 作为详细岗位定义。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">分派保护</div>
+      <div style="padding:14px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>最小上下文清单</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">任务目标、边界、输入材料、输出格式、依赖关系、质量标准、权限边界。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>绝对路径规则</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">输入文件、输出目录、项目路径必须使用绝对路径，子 Agent 不自行猜目录。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">知识保护</div>
+      <div style="padding:14px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>双记忆系统分工</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">公司知识库是显式可信来源；Codex Memory 只作为隐式辅助背景。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>新岗位模板门禁</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">新 Agent 必须基于 10 字段岗位模板生成，并在后续任务中试用评估。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">协作保护</div>
+      <div style="padding:14px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #c4b5fd;border-radius:8px;background:#f5f3ff">
+          <strong>并行等待提示</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">预计耗时差异超过 5 分钟时，CEO 先说明派发任务和等待时间。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #c4b5fd;border-radius:8px;background:#f5f3ff">
+          <strong>工具型 Agent 共存</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">岗位 Agent 负责组织判断；code-reviewer、ui-sketcher 等负责窄范围专项能力。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

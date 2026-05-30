@@ -1,0 +1,62 @@
+<div style="color:#111827;background:#ffffff;padding:8px">
+  <h2 style="color:#111827;margin-bottom:6px">第一版 Token 成本控制策略</h2>
+  <p style="color:#374151;font-size:15px;margin-top:0">
+    目标：减少无效子 Agent 调用，控制 knowledge 加载成本，让多 Agent 只在真的需要时启动。
+  </p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">调用策略</div>
+      <div style="padding:14px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>默认不 spawn</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">只有任务明显需要专业分工时才调用子 Agent。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>简单任务 CEO 处理</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">解释、改写、总结、单文件小改动，优先直接完成。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #93c5fd;border-radius:8px;background:#eff6ff">
+          <strong>复杂度上升可补调</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">执行中发现需要专业判断，再补充调用岗位 Agent。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">执行策略</div>
+      <div style="padding:14px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>并行才多 Agent</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">无依赖任务可并行，如调研和数据检查。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>串行逐个 spawn</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">PRD 先完成，再交给开发，避免返工。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5">
+          <strong>输出先结论</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">子 Agent 默认“结论、依据、交付、风险、沉淀”。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #d1d5db;border-radius:8px;background:#ffffff;overflow:hidden">
+      <div style="background:#111827;color:#ffffff;padding:10px 14px;font-weight:700">知识策略</div>
+      <div style="padding:14px;background:#f9fafb;display:grid;gap:10px">
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>knowledge ≤ 500 行</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">超出后由 CEO 压缩，保留稳定规则。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>前 50 行摘要</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">任务开始优先读取摘要，必要时再读全文。</p>
+        </div>
+        <div style="padding:12px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb">
+          <strong>spawn 后复盘</strong>
+          <p style="font-size:13px;color:#374151;margin:6px 0 0">评估每个 Agent 是否不可替代，优化下次分派。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

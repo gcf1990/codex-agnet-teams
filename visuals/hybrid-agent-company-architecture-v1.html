@@ -1,0 +1,50 @@
+<h2>混合渐进式 Agent 公司架构</h2>
+<p class="subtitle">第一版用 Codex 原生 custom agents 承担“岗位人格”，用公司知识库承担“长期制度和记忆”。</p>
+
+<div class="mockup">
+  <div class="mockup-header">架构关系</div>
+  <div class="mockup-body">
+    <div style="display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:14px;align-items:start">
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white">
+        <strong>你</strong>
+        <p style="font-size:13px;color:#555">只和 CEO 对话，给目标、约束、反馈和审批。</p>
+        <div style="margin-top:12px;padding:10px;border-radius:6px;background:#f5f5f5;font-size:13px">输入：任务 / 目标 / 项目想法</div>
+      </div>
+
+      <div style="padding:14px;border:2px solid #222;border-radius:8px;background:#f8fafc">
+        <strong>CEO / 总调度 Agent</strong>
+        <p style="font-size:13px;color:#555">读取公司制度、判断任务类型、分派岗位、汇总结论、提出招聘建议。</p>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          <div style="padding:8px;border:1px solid #ccc;border-radius:6px;background:white;font-size:13px">任务拆解</div>
+          <div style="padding:8px;border:1px solid #ccc;border-radius:6px;background:white;font-size:13px">岗位路由</div>
+          <div style="padding:8px;border:1px solid #ccc;border-radius:6px;background:white;font-size:13px">项目目录决策</div>
+          <div style="padding:8px;border:1px solid #ccc;border-radius:6px;background:white;font-size:13px">结果汇总与验收</div>
+        </div>
+      </div>
+
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white">
+        <strong>Codex 原生能力</strong>
+        <p style="font-size:13px;color:#555">custom agents、subagents、skills、AGENTS.md、工具调用和审批。</p>
+        <div style="margin-top:12px;padding:10px;border-radius:6px;background:#f5f5f5;font-size:13px">载体：~/.codex/agents/*.toml</div>
+      </div>
+    </div>
+
+    <div style="margin:16px 0;text-align:center;color:#777">↓ CEO 按任务类型调用岗位 Agent ↓</div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white"><strong>CPO</strong><p style="font-size:13px;color:#555;margin:6px 0 0">需求、PRD、指标口径、验收</p></div>
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white"><strong>Architect</strong><p style="font-size:13px;color:#555;margin:6px 0 0">技术选型、系统结构、风险</p></div>
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white"><strong>Builder</strong><p style="font-size:13px;color:#555;margin:6px 0 0">代码、脚本、Demo、部署</p></div>
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white"><strong>UX/UI</strong><p style="font-size:13px;color:#555;margin:6px 0 0">页面、交互、图表、视觉</p></div>
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white"><strong>CDAO</strong><p style="font-size:13px;color:#555;margin:6px 0 0">数据分析、SQL、Excel、报告</p></div>
+      <div style="padding:12px;border:1px solid #bbb;border-radius:8px;background:white"><strong>Research</strong><p style="font-size:13px;color:#555;margin:6px 0 0">资料、竞品、案例、溯源</p></div>
+    </div>
+
+    <div style="margin:16px 0;text-align:center;color:#777">↓ 共同沉淀到长期公司知识库 ↓</div>
+
+    <div style="padding:12px;border:1px dashed #888;border-radius:8px;background:#fffdf7">
+      <strong>Agent Company Knowledge Base</strong>
+      <p style="font-size:13px;color:#555;margin:6px 0 0">公司制度、岗位档案、岗位记忆、项目索引、任务日志、招聘记录、通用模板。</p>
+    </div>
+  </div>
+</div>

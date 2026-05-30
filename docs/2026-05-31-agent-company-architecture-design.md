@@ -110,6 +110,18 @@
 - 项目级规则优先约束当前项目，不覆盖公司级长期制度；
 - 如果规则冲突，CEO 需要指出冲突并请用户确认。
 
+### 5.1 `~/.codex/AGENTS.md` 合并策略
+
+实施时不得直接覆盖现有 `~/.codex/AGENTS.md`。该文件可能已经包含用户沟通偏好、文件操作确认流程、技术栈偏好和常用项目路径。
+
+写入策略：
+
+1. 先备份原文件；
+2. 在文件头部追加“CEO 默认入口”和“Agent 路由保护”规则；
+3. 保留原有用户偏好和工作约定；
+4. 在文件尾部追加 Agent 公司知识库路径引用；
+5. 如新旧规则冲突，优先保留用户原有偏好，并请用户确认是否调整。
+
 ---
 
 ## 6. 第一版岗位设定
@@ -293,6 +305,7 @@ Codex 当前支持 subagent 工作流和 custom agents，但第一版不应让�
 │   ├── operating-rules.md     # CEO 调度和审批规则
 │   └── projects-index.md      # 项目索引
 ├── ceo/
+│   ├── role.md                # CEO 岗位说明书
 │   ├── knowledge.md           # CEO 调度经验
 │   └── task-log.md            # 任务分派与复盘日志
 ├── product-architect/
@@ -360,7 +373,18 @@ CEO 的 `developer_instructions` 中应明确：
 
 > 任务开始前，先读取公司级规则、CEO 自身知识和项目索引；任务结束时，负责组织岗位复盘、更新项目索引，并提出必要的长期知识更新建议。
 
-### 11.6 岗位知识路径规则
+### 11.6 知识写入备份规则
+
+CEO 写入任何长期知识文件前，必须先备份原文件：
+
+- `knowledge.md` 写入前复制为 `knowledge.md.bak`；
+- `role.md` 写入前复制为 `role.md.bak`；
+- `operating-rules.md` 写入前复制为 `operating-rules.md.bak`；
+- 如需保留多版本，可使用日期后缀，例如 `knowledge.md.bak-2026-05-31`。
+
+写入后需要检查 Markdown 结构是否完整。如果写入后发现格式损坏，立即使用备份恢复。
+
+### 11.7 岗位知识路径规则
 
 每个岗位 Agent 的 TOML 必须硬编码自己的知识路径，避免依赖动态推断。例如：
 
@@ -373,7 +397,7 @@ CEO 的 `developer_instructions` 中应明确：
 | Research Lead | `~/.codex/agent-knowledge/research-lead/knowledge.md` |
 | QA | `~/.codex/agent-knowledge/qa/knowledge.md` |
 
-### 11.7 Codex Memory 与公司知识库分工
+### 11.8 Codex Memory 与公司知识库分工
 
 Codex 内置 Memory 和 Agent 公司知识库会并存，但二者职责不同：
 
@@ -470,7 +494,20 @@ CEO 不只是调度入口，也需要沉淀自己的调度经验。CEO 目录至
 - 哪些场景需要先问用户确认；
 - 哪些项目目录和工作方式是用户偏好的。
 
-### 14.2 `ceo/task-log.md`
+### 14.2 `ceo/role.md`
+
+`ceo/role.md` 用于定义 CEO 的稳定调度职责，至少包含：
+
+- 默认入口行为；
+- 任务类型识别规则；
+- 任务 DAG 判断规则；
+- 子 Agent 分派规则；
+- 质量门禁；
+- 招聘门禁；
+- 知识沉淀和备份规则；
+- 何时直接处理、何时 spawn、何时向用户确认。
+
+### 14.3 `ceo/task-log.md`
 
 记录任务级复盘，不作为每次上下文必读内容。建议记录：
 
@@ -500,6 +537,26 @@ CEO 不只是调度入口，也需要沉淀自己的调度经验。CEO 目录至
 - 简单问答不强制读取全部历史；
 - 涉及项目归属、长期制度、岗位分派、文件创建时必须读取相关文件；
 - 如果用户要求“接着上次”，CEO 必须先读取 `ceo/task-log.md` 最近记录和项目索引。
+
+---
+
+## 15A. 任务类型与默认岗位映射
+
+为保证跨会话调度一致性，`company/operating-rules.md` 必须包含“任务类型与默认岗位映射”。
+
+建议第一版映射：
+
+| 任务类型 | 默认处理方式 | 默认岗位 |
+|---|---|---|
+| 简单解释、改写、总结、格式化 | CEO 直接处理 | CEO |
+| 数据产品需求、PRD、指标口径、验收标准 | 单岗位或串行 | Product Architect |
+| 产品 Demo、前端页面、可视化实现、脚本开发 | 串行或单岗位 | Full-stack UX Builder |
+| SQL、Excel、Python 数据分析、指标解释、分析报告 | 单岗位或并行 | CDAO |
+| 外部资料、竞品、行业案例、方法论调研 | 单岗位或并行 | Research Lead |
+| 交付前检查、代码审查、页面截图、口径复核 | 按需调用 | QA 或工具型 Agent |
+| 代码专项审查、Bug 定位、UI 草图 | 工具型 Agent | code-reviewer、bug-analyzer、ui-sketcher |
+
+CEO 可以根据任务复杂度调整映射，但调整原因应在汇总中说明。
 
 ---
 

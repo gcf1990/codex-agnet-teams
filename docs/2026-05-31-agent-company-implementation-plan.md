@@ -3,7 +3,7 @@
 **日期**：2026-05-31  
 **关联设计文档**：`docs/superpowers/specs/2026-05-31-agent-company-architecture-design.md`  
 **实施目标**：在 Codex 中落地第一版“CEO + 岗位 Agent + 公司知识库”的常态化多 Agent 工作方式。  
-**实施边界**：本计划只描述实施步骤。真正修改 `~/.codex/` 全局配置前，需要用户再次确认。
+**实施边界**：本计划只描述实施步骤。真正修改 `~/.codex/` 全局配置前，需要用户再次确认。实施时不得覆盖用户已有全局偏好。
 
 ---
 
@@ -119,6 +119,7 @@ test -f ~/.codex/AGENTS.md && cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak-2026-
 - 已确认是否存在旧 `~/.codex/AGENTS.md`；
 - 如存在，已生成备份；
 - 已确认 `~/.codex/agents/` 下现有工具型 Agent，不覆盖。
+- 已确认现有 `~/.codex/AGENTS.md` 中的用户偏好、文件确认流程、技术栈约定和项目路径不会被覆盖。
 
 ---
 
@@ -145,12 +146,14 @@ test -f ~/.codex/AGENTS.md && cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak-2026-
 
 - 所有目标目录存在；
 - 每个岗位都有 `role.md` 和 `knowledge.md`；
-- `knowledge.md` 包含前 50 行摘要区；
+- `role.md` 使用 10 字段模板，不是空文件；
+- `knowledge.md` 包含前 50 行摘要区，并写入“本岗位知识库，待首次任务后填充”的最小骨架；
+- `company/operating-rules.md` 包含“任务类型与默认岗位映射”；
 - `projects-index.md` 至少包含当前多 Agent 项目路径。
 
 ---
 
-### Step 2：写入 `~/.codex/AGENTS.md`
+### Step 2：合并写入 `~/.codex/AGENTS.md`
 
 核心内容：
 
@@ -162,11 +165,20 @@ test -f ~/.codex/AGENTS.md && cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak-2026-
 6. 使用绝对路径；
 7. 任务结束时判断是否沉淀知识。
 
+合并策略：
+
+1. 不直接覆盖原 `~/.codex/AGENTS.md`；
+2. 在文件头部追加 CEO 默认入口和 Agent 路由保护规则；
+3. 保留原有用户偏好、文件操作确认流程、技术栈约定和项目路径；
+4. 在文件尾部追加 Agent 公司知识库路径引用；
+5. 如新旧规则冲突，先停止并请用户确认。
+
 验收标准：
 
 - 普通会话能按 CEO 模式响应；
 - 子 Agent 看到该文件时不会误以为自己是 CEO；
 - 规则简短，不把完整公司制度塞进全局 AGENTS.md。
+- 原有 `~/.codex/AGENTS.md` 内容仍保留。
 
 ---
 
@@ -201,6 +213,7 @@ test -f ~/.codex/AGENTS.md && cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak-2026-
 - Codex 能识别这些 custom agents；
 - description 能让 CEO 判断何时调用；
 - 每个岗位路径指向正确。
+- 现有工具型 Agent（如 `code-reviewer`、`bug-analyzer`、`ui-sketcher`）未被覆盖或删除。
 
 ---
 
@@ -285,6 +298,7 @@ test -f ~/.codex/AGENTS.md && cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak-2026-
 
 - 子 Agent 不直接改长期知识库；
 - CEO 负责筛选和压缩；
+- CEO 写入 `knowledge.md` 前先备份原文件，例如复制为 `knowledge.md.bak` 或 `knowledge.md.bak-YYYY-MM-DD`；
 - 写入条目是短条目，不是长日志；
 - `knowledge.md` 行数可控。
 
@@ -339,6 +353,8 @@ test -f ~/.codex/AGENTS.md && cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak-2026-
 
 <!-- 控制在前 50 行以内 -->
 
+- 本岗位知识库，待首次任务后填充。
+
 ## 稳定原则
 
 ## 高频流程
@@ -352,7 +368,38 @@ test -f ~/.codex/AGENTS.md && cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak-2026-
 ## 可复用模板
 ```
 
-### 5.3 子 Agent 输出格式
+写入规则：
+
+- CEO 写入长期知识文件前，必须先生成 `.bak` 备份；
+- 写入后检查 Markdown 标题结构是否完整；
+- 如果格式损坏，立即用备份恢复。
+
+### 5.3 `company/operating-rules.md` 必备结构
+
+```markdown
+# 公司操作规程
+
+## CEO 调度原则
+
+## 任务类型与默认岗位映射
+
+| 任务类型 | 默认处理方式 | 默认岗位 |
+|---|---|---|
+| 简单解释、改写、总结、格式化 | CEO 直接处理 | CEO |
+| 数据产品需求、PRD、指标口径、验收标准 | 单岗位或串行 | Product Architect |
+| 产品 Demo、前端页面、可视化实现、脚本开发 | 串行或单岗位 | Full-stack UX Builder |
+| SQL、Excel、Python 数据分析、指标解释、分析报告 | 单岗位或并行 | CDAO |
+| 外部资料、竞品、行业案例、方法论调研 | 单岗位或并行 | Research Lead |
+| 交付前检查、代码审查、页面截图、口径复核 | 按需调用 | QA 或工具型 Agent |
+
+## 招聘流程
+
+## 知识沉淀流程
+
+## 项目索引维护规则
+```
+
+### 5.4 子 Agent 输出格式
 
 ```markdown
 ## 结论
